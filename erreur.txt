@@ -1,0 +1,49 @@
+erreur :
+2026-03-05 12:41:48.198  3665-3873  OpenGLRenderer          com.example.dibi_android             I  Davey! duration=9223326458447ms; Flags=0, FrameTimelineVsyncId=-1, IntendedVsync=45578407134485, Vsync=45578407138756, InputEventId=305328772, HandleInputStart=45578407172558, AnimationStart=45578407176724, PerformTraversalsStart=45578416414120, DrawStart=45578416537922, FrameDeadline=9223372036854775807, FrameInterval=45578407138756, FrameStartTime=16666666, SyncQueued=45578419845631, SyncStart=45578420136047, IssueDrawCommandsStart=45578420248235, SwapBuffers=45578421429224, FrameCompleted=9223372036854775807, DequeueBufferDuration=30729, QueueBufferDuration=1158438, GpuCompleted=9223372036854775807, SwapBuffersCompleted=45578423241516, DisplayPresentTime=0, 
+2026-03-05 12:41:48.254  3665-3665  PhoneAuthScreen         com.example.dibi_android             D  🔐 Vérification code: 509703 pour 0150673536
+2026-03-05 12:42:21.211  3665-3665  PhoneAuthScreen         com.example.dibi_android             E  ❌ Erreur vérification
+                                                                                                    java.io.IOException: Required SETTINGS preface not received
+                                                                                                    	at okhttp3.internal.http2.Http2Reader.readConnectionPreface(Http2Reader.kt:74)
+                                                                                                    	at okhttp3.internal.http2.Http2Connection$ReaderRunnable.invoke(Http2Connection.kt:617)
+                                                                                                    	at okhttp3.internal.http2.Http2Connection$ReaderRunnable.invoke(Http2Connection.kt:609)
+                                                                                                    	at okhttp3.internal.concurrent.TaskQueue$execute$1.runOnce(TaskQueue.kt:98)
+                                                                                                    	at okhttp3.internal.concurrent.TaskRunner.runTask(TaskRunner.kt:116)
+                                                                                                    	at okhttp3.internal.concurrent.TaskRunner.access$runTask(TaskRunner.kt:42)
+                                                                                                    	at okhttp3.internal.concurrent.TaskRunner$runnable$1.run(TaskRunner.kt:65)
+                                                                                                    	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+                                                                                                    	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+                                                                                                    	at java.lang.Thread.run(Thread.java:1564)
+                                                                                                    	Suppressed: java.io.IOException: Required SETTINGS preface not received
+                                                                                                    		... 10 more
+                                                                                                    	Suppressed: java.io.IOException: Required SETTINGS preface not received
+                                                                                                    		... 10 more
+                                                                                                    	Suppressed: java.io.IOException: Required SETTINGS preface not received
+                                                                                                    		... 10 more
+                                                                                                    	Suppressed: java.net.SocketException: Connection reset
+                                                                                                    		at java.net.SocketInputStream.read(SocketInputStream.java:191)
+                                                                                                    		at java.net.SocketInputStream.read(SocketInputStream.java:143)
+                                                                                                    		at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:999)
+                                                                                                    		at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:963)
+                                                                                                    		at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readUntilDataAvailable(ConscryptEngineSocket.java:878)
+                                                                                                    		at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.read(ConscryptEngineSocket.java:851)
+                                                                                                    		at okio.InputStreamSource.read(JvmOkio.kt:93)
+                                                                                                    		at okio.AsyncTimeout$source$1.read(AsyncTimeout.kt:128)
+                                                                                                    		at okio.RealBufferedSource.request(RealBufferedSource.kt:209)
+                                                                                                    		at okio.RealBufferedSource.require(RealBufferedSource.kt:202)
+                                                                                                    		at okhttp3.internal.http2.Http2Reader.nextFrame(Http2Reader.kt:89)
+                                                                                                    		at okhttp3.internal.http2.Http2Reader.readConnectionPreface(Http2Reader.kt:73)
+                                                                                                    		... 9 more
+                                                                                                    	Suppressed: java.io.IOException: Required SETTINGS preface not received
+                                                                                                    		... 10 more
+2026-03-05 12:42:32.733  3665-3707  OpenGLRenderer          com.example.dibi_android             I  Davey! duration=9223326413914ms; Flags=0, FrameTimelineVsyncId=2434259, IntendedVsync=45622939668852, Vsync=45622939668852, InputEventId=0, HandleInputStart=45622942243270, AnimationStart=45622942250301, PerformTraversalsStart=45622942254676, DrawStart=45622942457385, FrameDeadline=45622956335518, FrameInterval=45622942207697, FrameStartTime=16666666, SyncQueued=45622946509937, SyncStart=45622946641447, IssueDrawCommandsStart=45622946831551, SwapBuffers=45622948857280, FrameCompleted=9223372036854775807, DequeueBufferDuration=49636, QueueBufferDuration=1526459, GpuCompleted=9223372036854775807, SwapBuffersCompleted=45622951169520, DisplayPresentTime=0, 
+2026-03-05 12:42:42.784  3665-3711  OpenGLRenderer          com.example.dibi_android             I  Davey! duration=9223326403864ms; Flags=0, FrameTimelineVsyncId=2434453, IntendedVsync=45632989805321, Vsync=45632989805321, InputEventId=0, HandleInputStart=45632991740766, AnimationStart=45632991748995, PerformTraversalsStart=45632991753943, DrawStart=45632992219620, FrameDeadline=45633006471987, FrameInterval=45632991690193, FrameStartTime=16666666, SyncQueued=45632996823683, SyncStart=45632997355245, IssueDrawCommandsStart=45632997607120, SwapBuffers=45633000361235, FrameCompleted=9223372036854775807, DequeueBufferDuration=66407, QueueBufferDuration=1548073, GpuCompleted=9223372036854775807, SwapBuffersCompleted=45633002943943, DisplayPresentTime=0, 
+2026-03-05 12:43:03.158  3665-3665  PhoneAuthScreen         com.example.dibi_android             D  🔐 Vérification code: 509703 pour 0150673536
+2026-03-05 12:43:43.787  3665-3665  PhoneAuthScreen         com.example.dibi_android             E  ❌ Code invalide
+
+j'ai l'impression que le frontend ne fait pas toujours l'app vers api/auth/phone/verify .
+aussi lorsqu'il le fait une fois , il même quand on appuie verifier encore il n'y a pas d'appel vers le backend mais code invalide est envoyer dans logcat .est a cause du système de cahche ?
+aussi au niveau de mon ngrok il y a ceci :
+Region                        Europe (eu)
+Latency                       859ms
+Latency                       2146ms
+est pour ça que ls request frontend vers backend et le retour prenne du temps ? comment optimiser cela ? 

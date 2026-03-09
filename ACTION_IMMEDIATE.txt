@@ -1,0 +1,176 @@
+🚨 ACTIONS IMMÉDIATES - DIBI (MISE À JOUR)
+================================
+
+✅ CORRECTIONS EFFECTUÉES (NOUVELLES)
+--------------------------------------
+
+### Problème réseau HTTP/2 résolu:
+
+1. ✅ Créé ApiClient.kt - Client HTTP singleton optimisé
+   - Force HTTP/1.1 (évite erreurs HTTP/2)
+   - Timeouts 30s (au lieu de 10s)
+   - Retry automatique
+   - Logs détaillés
+   - Headers ngrok
+
+2. ✅ Refactoring de tous les écrans
+   - PhoneAuthScreen.kt → utilise ApiClient
+   - LoginScreen.kt → utilise ApiClient
+   - SplashScreen.kt → utilise ApiClient
+
+3. ✅ Messages d'erreur améliorés
+   - Affichage des erreurs réseau dans l'UI
+   - Distinction erreur réseau vs code invalide
+
+### Problèmes précédents (déjà corrigés):
+
+4. ✅ Backend - Erreur de syntaxe JavaScript corrigée
+5. ✅ Android - Erreur de type PhoneAuthRequest corrigée
+6. ✅ Android - Erreur NavGraph corrigée
+7. ✅ Base de données - Schéma SQL unifié créé
+
+📋 PROCHAINES ÉTAPES (DANS L'ORDRE)
+------------------------------------
+
+ÉTAPE 1: REBUILD L'APPLICATION ANDROID
+---------------------------------------
+1. Ouvrir Android Studio
+2. Menu: Build > Clean Project
+3. Menu: Build > Rebuild Project
+4. Vérifier qu'il n'y a pas d'erreur
+
+ÉTAPE 2: TESTER L'AUTHENTIFICATION
+-----------------------------------
+1. Lancer l'app sur émulateur/appareil
+2. SplashScreen → doit afficher "✅ Backend connecté"
+3. Cliquer "Connexion par téléphone"
+4. Entrer: 0150673536
+5. Cliquer "Envoyer le code"
+6. Regarder les logs backend pour le code
+7. Entrer le code à 6 chiffres
+8. Cliquer "Vérifier"
+
+LOGS ATTENDUS:
+```
+D/ApiClient: ✅ Requête réussie: .../api/auth/phone/send
+D/PhoneAuthScreen: ✅ Code envoyé avec succès
+D/ApiClient: ✅ Requête réussie: .../api/auth/phone/verify
+D/PhoneAuthScreen: ✅ Code vérifié avec succès
+```
+
+ÉTAPE 3: OPTIMISER LA LATENCE NGROK (OPTIONNEL)
+------------------------------------------------
+Actuellement: 859ms-2146ms (lent)
+
+Option A: Changer région ngrok (GRATUIT, 5 min)
+```bash
+# Arrêter ngrok actuel (Ctrl+C)
+ngrok http 3000 --region us
+
+# Puis mettre à jour les URLs dans:
+# - dibi_backend/.env
+# - dibi_android/app/build.gradle.kts
+# - Rebuild l'app
+```
+
+Option B: Déployer sur Railway (GRATUIT, 20 min)
+1. Aller sur https://railway.app
+2. Déployer depuis GitHub
+3. Configurer les variables d'environnement
+4. Obtenir l'URL: https://dibi-backend.railway.app
+5. Mettre à jour build.gradle.kts
+6. Rebuild l'app
+
+Voir: OPTIMISATION_NGROK.md pour le guide complet
+
+ÉTAPE 4: RECRÉER LA BASE DE DONNÉES SUPABASE
+---------------------------------------------
+1. Ouvrir Supabase Dashboard
+2. SQL Editor
+3. Copier tout supabase_schema_unified.sql
+4. Exécuter
+5. Vérifier: "✅ BASE DE DONNÉES CRÉÉE"
+
+📊 FICHIERS CRÉÉS/MODIFIÉS
+---------------------------
+
+NOUVEAUX:
+✨ ApiClient.kt - Client HTTP singleton
+📄 SOLUTION_LATENCE_NGROK.md - Guide détaillé
+📄 GUIDE_RAPIDE_CORRECTIONS.md - Guide rapide
+📄 OPTIMISATION_NGROK.md - Guide optimisation
+📄 RESUME_FINAL_CORRECTIONS.txt - Résumé
+
+MODIFIÉS:
+🔧 PhoneAuthScreen.kt - Utilise ApiClient + meilleurs messages
+🔧 LoginScreen.kt - Utilise ApiClient
+🔧 SplashScreen.kt - Utilise ApiClient + meilleurs messages
+
+PRÉCÉDENTS:
+✅ auth.routes.js (syntaxe corrigée)
+✅ NavGraph.kt (syntaxe corrigée)
+✅ supabase_schema_unified.sql (À EXÉCUTER)
+
+🔍 PROBLÈMES RÉSOLUS
+---------------------
+
+AVANT:
+❌ Erreur HTTP/2: "Required SETTINGS preface not received"
+❌ Pas d'appel backend systématique
+❌ Message "Code invalide" sans détails
+⏱️ Latence: 859ms-2146ms
+
+APRÈS:
+✅ HTTP/1.1 forcé (stable)
+✅ Appel backend systématique avec retry
+✅ Messages d'erreur détaillés
+⏱️ Latence: identique (dépend de ngrok)
+
+Pour réduire la latence: voir OPTIMISATION_NGROK.md
+
+🎯 VALIDATION
+-------------
+
+Cocher quand fait:
+[ ] App rebuild sans erreur
+[ ] SplashScreen affiche "✅ Backend connecté"
+[ ] PhoneAuthScreen envoie le code
+[ ] Code de vérification fonctionne
+[ ] Messages d'erreur clairs si problème
+[ ] Plus d'erreur HTTP/2
+[ ] (Optionnel) Latence optimisée
+[ ] (Optionnel) Base de données recréée
+
+🐛 DÉPANNAGE
+-------------
+
+### Problème: Toujours erreur HTTP/2
+Solution: Vérifier que ApiClient.kt est bien utilisé partout
+
+### Problème: Timeout après 30 secondes
+Solution: 
+1. Vérifier que le backend est accessible
+2. Tester: curl https://...ngrok.../health
+3. Vérifier les logs backend
+
+### Problème: "Code invalide" immédiat
+Solution:
+1. Vérifier les logs: doit montrer "❌ Erreur vérification"
+2. Si pas de log d'erreur réseau, c'est un vrai code invalide
+3. Vérifier le code dans les logs backend
+
+### Problème: Latence toujours élevée
+Solution: Voir OPTIMISATION_NGROK.md
+
+📞 SUPPORT
+----------
+
+Si problème persistant, fournir:
+1. Logs Android (logcat)
+2. Logs backend (terminal)
+3. Logs ngrok (terminal ngrok)
+4. Capture d'écran de l'erreur
+
+================================
+Dernière mise à jour: 5 mars 2026
+Version: 2.0 (corrections réseau)
